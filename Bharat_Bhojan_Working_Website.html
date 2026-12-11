@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="Explore traditional Indian regional dishes, ingredients, food history and community recipes."><title>Bharat Bhojan | Traditional Indian Food Encyclopaedia</title><style>:root{--bg:#fbfaf7;--fg:#1d2340;--c:#fff;--ac:#b0225a;--ac2:#f2a900;--hd:#232a5c;--bd:#ddd8e8}
+:root[data-theme=dark]{--bg:#14172e;--fg:#f1eee6;--c:#1f2347;--bd:#363c6e;--hd:#0c0e22}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14172e;--fg:#f1eee6;--c:#1f2347;--bd:#363c6e;--hd:#0c0e22}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+h1,h2,h3{font-family:"Palatino Linotype",Georgia,serif;line-height:1.2}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem;padding:.7rem 5%;background:var(--hd);position:sticky;top:0;z-index:5}
+header a{color:#fff;text-decoration:none;font-weight:bold}
+nav{display:flex;gap:1.1rem;flex-wrap:wrap}
+nav a.on,nav a:hover{border-bottom:3px solid var(--ac2)}
+main{max-width:1000px;margin:auto;padding:1.5rem 5%}
+.hero{text-align:center;padding:3.5rem 1rem;background:var(--hd);color:#fff;border-bottom:8px solid var(--ac2);border-radius:6px}
+.hero h1{font-size:clamp(1.8rem,5vw,3rem);margin:0 0 .5rem}
+.row{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin:1rem 0}
+.stat{flex:1;min-width:120px;background:var(--c);border:1px solid var(--bd);padding:1rem;text-align:center}
+.stat b{font-size:2.2rem;color:var(--ac);display:block}
+button,input,select,textarea{font:inherit;padding:.5rem .8rem;border-radius:4px;border:1px solid var(--bd);background:var(--c);color:var(--fg)}
+button{cursor:pointer;background:var(--ac);color:#fff;border:0}
+button.chip{background:var(--c);color:var(--fg);border:1px solid var(--bd)}
+button.chip.on{background:var(--ac2);color:#1d2340;font-weight:bold}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--ac2)}
+.grid{display:flex;flex-wrap:wrap;gap:1rem}
+.card{flex:1 1 220px;background:var(--c);border:1px solid var(--bd);border-left:6px solid var(--ac2);padding:1rem;cursor:pointer;transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.em{font-size:2.5rem}
+dialog{max-width:480px;border:0;background:var(--c);color:var(--fg);border-top:6px solid var(--ac)}
+dialog::backdrop{background:#000a}
+table{width:100%;border-collapse:collapse;background:var(--c);margin-top:1rem}
+th,td{padding:.6rem;border-bottom:1px solid var(--bd);text-align:left}
+th{cursor:pointer;background:var(--hd);color:#fff}
+.tl{list-style:none;border-left:3px solid var(--ac);padding-left:1rem}
+.tl li{margin:1rem 0}.tl button{width:100%;text-align:left;background:var(--c);color:var(--fg);border:1px solid var(--bd)}
+.tl p{display:none;margin:.5rem 0}.tl li.open p{display:block}
+.err{color:#e03131;font-size:.85rem;display:block}
+fieldset{border:0;padding:0}
+input,select,textarea{width:100%;max-width:420px}
+footer{text-align:center;padding:1.5rem;border-top:1px solid var(--bd);font-size:.9rem}\n@media(max-width:560px){header{align-items:flex-start}nav{gap:.55rem;font-size:.92rem}main{padding:1rem 4%}.hero{padding:2.2rem .8rem}table{font-size:.9rem}th,td{padding:.45rem}}
+pre{overflow:auto;background:var(--c);padding:1rem;max-height:260px;border:1px solid var(--bd)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+[hidden]{display:none!important}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);scroll-padding-top:env(safe-area-inset-top,0px)}
+header{top:env(safe-area-inset-top,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--hd)}
+</style></head><body>
+<header><a href="#home">🍛 Bharat Bhojan</a><nav><a href="#home">Home</a><a href="#regions">Regions</a><a href="#ingredients">Ingredients</a><a href="#history">History</a><a href="#contribute">Contribute</a></nav><button id="th" aria-label="Toggle dark mode">🌓</button></header><main>
+<section data-p="home">
+<section class="hero"><h1>Traditional Indian Food Encyclopaedia</h1><p>Regional cuisines, ingredients, food history and recipes in one place.</p><button id="sp">Show me a random dish</button></section>
+<section class="row"><div class="stat"><b data-c="d">0</b>Dishes</div><div class="stat"><b data-c="r">0</b>Regions</div><div class="stat"><b data-c="i">0</b>Ingredients</div></section>
+<section><h2>Test your food map</h2><div id="quiz"></div></section>
+</section>
+<section data-p="regions">
+<h1>Regional cuisines</h1><input id="sq" type="search" placeholder="Search by dish, state or ingredient" aria-label="Search dishes"><div id="chips" class="row"></div><section id="grid" class="grid"></section>
+</section>
+<section data-p="ingredients">
+<h1>Ingredients</h1><p>Search the table, or click a column heading to sort.</p><input id="sq2" type="search" placeholder="Search ingredients" aria-label="Search ingredients"><table><thead><tr><th>Ingredient</th><th>Type</th><th>Flavour</th><th>Common use</th></tr></thead><tbody id="tb"></tbody></table>
+</section>
+<section data-p="history">
+<h1>Food history</h1><p>Select an era to read more.</p><ol id="tl" class="tl"></ol>
+</section>
+<section data-p="contribute">
+<h1>Share a family recipe</h1>
+<form id="f" novalidate>
+<p><label>Your name<input id="nm"></label><span id="nmE" class="err"></span></p>
+<p><label>Email<input id="em" type="email"></label><span id="emE" class="err"></span></p>
+<p><label>Dish name<input id="dn"></label><span id="dnE" class="err"></span></p>
+<p><label>Region<select id="rgn"><option>North</option><option>South</option><option>East</option><option>West</option><option>Northeast</option><option>Central</option></select></label></p>
+<p><label>Rating<select id="rt"><option>5</option><option>4</option><option>3</option></select></label></p>
+<p><label>Recipe<textarea id="rc" rows="4"></textarea></label><span id="rcE" class="err"></span></p>
+<button>Add recipe</button></form>
+<h2>Community recipes</h2><ul id="list"></ul>
+<h2>Source data: food.xml</h2><button id="ck" type="button">Check well-formedness</button> <strong id="ckr"></strong><pre id="xp"></pre>
+</section>
+<dialog id="dlg"><div id="db"></div><button onclick="dlg.close()">Close</button></dialog></main><footer><p>Traditional Indian Food Encyclopaedia. Web Technology Lab (34261107) project by Sourabh Hirkane.</p></footer>
+<script>window.FOOD_XML=`<?xml version="1.0" encoding="UTF-8"?>
+<encyclopaedia>
+<dishes>
+<dish region="North" veg="true" spice="2" emoji="🍲"><name>Dal Makhani</name><state>Punjab</state><ingredients><i>Black lentils</i><i>Kidney beans</i><i>Butter</i><i>Cream</i></ingredients><history>Slow-cooked black lentils became a restaurant classic in Delhi after 1947, carried there by Punjabi cooks.</history><recipe>Soak lentils overnight, simmer for hours with tomato and ginger, then finish with butter and cream.</recipe></dish>
+<dish region="South" veg="true" spice="2" emoji="🥞"><name>Masala Dosa</name><state>Karnataka</state><ingredients><i>Rice</i><i>Urad dal</i><i>Potato</i><i>Mustard seeds</i><i>Curry leaves</i></ingredients><history>Linked with the Udupi kitchens of Karnataka and spread across India by Udupi restaurateurs in the 20th century.</history><recipe>Ferment a rice and urad dal batter, spread thin on a hot griddle and fill with spiced potato.</recipe></dish>
+<dish region="South" veg="false" spice="4" emoji="🍛"><name>Hyderabadi Biryani</name><state>Telangana</state><ingredients><i>Basmati rice</i><i>Mutton</i><i>Saffron</i><i>Yogurt</i><i>Fried onions</i></ingredients><history>Born in the Nizams’ kitchens of Hyderabad, blending Mughal rice craft with Deccan spice.</history><recipe>Layer marinated mutton with half-cooked rice and saffron milk, seal the pot and cook on dum.</recipe></dish>
+<dish region="East" veg="true" spice="0" emoji="🍥"><name>Rasgulla</name><state>West Bengal</state><ingredients><i>Chhena</i><i>Sugar</i><i>Cardamom</i></ingredients><history>Nobin Chandra Das of Kolkata is credited with the spongy version in 1868; Odisha also claims an older rasagola.</history><recipe>Knead fresh chhena smooth, shape into balls and simmer gently in light cardamom syrup.</recipe></dish>
+<dish region="West" veg="true" spice="1" emoji="🟨"><name>Dhokla</name><state>Gujarat</state><ingredients><i>Gram flour</i><i>Yogurt</i><i>Mustard seeds</i><i>Green chilli</i></ingredients><history>Steamed gram-flour cakes appear in medieval Gujarati writing and remain a breakfast staple.</history><recipe>Steam a fermented gram-flour batter, then pour over a tempering of mustard seeds and chilli.</recipe></dish>
+<dish region="Northeast" veg="false" spice="1" emoji="🐟"><name>Masor Tenga</name><state>Assam</state><ingredients><i>Rohu fish</i><i>Tomato</i><i>Lemon</i><i>Turmeric</i></ingredients><history>Tenga means sour in Assamese; this light fish curry is a cooling summer meal eaten with rice.</history><recipe>Lightly fry the fish, simmer in a thin tomato and turmeric broth and finish with lemon juice.</recipe></dish>
+<dish region="Central" veg="true" spice="1" emoji="🥣"><name>Poha</name><state>Madhya Pradesh</state><ingredients><i>Flattened rice</i><i>Onion</i><i>Peanuts</i><i>Turmeric</i><i>Sev</i></ingredients><history>Flattened rice is an old Indian staple; Indore turned it into an iconic breakfast served with jalebi.</history><recipe>Rinse the flakes, toss in a pan with mustard, onion, peanuts and turmeric, and top with sev.</recipe></dish>
+</dishes>
+<ingredients>
+<ingredient type="Spice"><name>Turmeric</name><flavour>Earthy, bitter</flavour><use>Colour and base of most curries</use></ingredient>
+<ingredient type="Spice"><name>Cardamom</name><flavour>Sweet, floral</flavour><use>Desserts, chai and biryani</use></ingredient>
+<ingredient type="Spice"><name>Mustard seeds</name><flavour>Pungent</flavour><use>Tempering in South and East India</use></ingredient>
+<ingredient type="Spice"><name>Asafoetida</name><flavour>Savoury, sharp</flavour><use>Lentils and vegetarian dishes</use></ingredient>
+<ingredient type="Grain"><name>Basmati rice</name><flavour>Nutty, aromatic</flavour><use>Pulao and biryani</use></ingredient>
+<ingredient type="Fat"><name>Ghee</name><flavour>Rich, nutty</flavour><use>Cooking, tempering and sweets</use></ingredient>
+<ingredient type="Herb"><name>Curry leaves</name><flavour>Citrusy</flavour><use>Tempering in South Indian food</use></ingredient>
+</ingredients>
+<history>
+<era year="3300-1300 BCE"><title>Indus Valley</title><text>Wheat, barley, lentils and early spices such as mustard and turmeric were already in use.</text></era>
+<era year="1500-500 BCE"><title>Vedic age</title><text>Ghee, milk, grains and honey feature in rituals and daily meals.</text></era>
+<era year="322-185 BCE"><title>Mauryan period</title><text>Texts like the Arthashastra describe royal kitchens and a busy spice trade.</text></era>
+<era year="1526-1857"><title>Mughal era</title><text>Persian techniques brought biryani, kebabs and rich gravies with nuts and cream.</text></era>
+<era year="1500s onward"><title>Portuguese contact</title><text>Chillies, potatoes and tomatoes arrived from the Americas and reshaped Indian cooking.</text></era>
+<era year="1900s to today"><title>Modern India</title><text>Railways, restaurants and street food carried regional dishes across the country.</text></era>
+</history>
+</encyclopaedia>
+`;</script><script>const q=(s,r=document)=>r.querySelector(s),qa=(s,r=document)=>[...r.querySelectorAll(s)],t=(e,s)=>e.querySelector(s).textContent,RT=document.documentElement;
+const dk=()=>RT.dataset.theme?RT.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;try{localStorage.th&&(RT.dataset.theme=localStorage.th)}catch(e){}
+th.onclick=()=>{RT.dataset.theme=dk()?'light':'dark';try{localStorage.th=RT.dataset.theme}catch(e){}};
+const go=()=>{let h=location.hash.slice(1);if(!q('[data-p="'+h+'"]'))h='home';qa('[data-p]').forEach(s=>s.hidden=s.dataset.p!=h);qa('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+h));scrollTo(0,0)};addEventListener('hashchange',go);go();
+async function load(){const s=window.FOOD_XML;
+const x=new DOMParser().parseFromString(s,'application/xml');if(q('parsererror',x))throw Error('food.xml is not well-formed');return{x,xt:s}}
+load().then(({x,xt})=>{
+const D=qa('dish',x).map(d=>({n:t(d,'name'),r:d.getAttribute('region'),st:t(d,'state'),v:d.getAttribute('veg')=='true',e:d.getAttribute('emoji'),p:+d.getAttribute('spice'),i:qa('i',d).map(e=>e.textContent),h:t(d,'history'),c:t(d,'recipe')}));
+const RG=[...new Set(D.map(d=>d.r))];let fav=new Set();try{fav=new Set(JSON.parse(localStorage.fav||'[]'))}catch(e){}
+const show=d=>{db.innerHTML=`<h2>${d.e} ${d.n}</h2><p><b>${d.st}</b>, ${d.r} India. ${d.v?'Vegetarian':'Non-vegetarian'}. Heat: ${'🌶️'.repeat(d.p)||'Sweet'}</p><h3>Ingredients</h3><ul>${d.i.map(i=>`<li>${i}</li>`).join('')}</ul><h3>History</h3><p>${d.h}</p><h3>Recipe</h3><p>${d.c}</p><button id="fv">${fav.has(d.n)?'Remove favourite':'Add to favourites'}</button> `;
+fv.onclick=()=>{fav.has(d.n)?fav.delete(d.n):fav.add(d.n);try{localStorage.fav=JSON.stringify([...fav])}catch(e){}show(d)};if(!dlg.open)dlg.showModal()};
+if(window.sp){const v={d:D.length,r:RG.length,i:qa('ingredient',x).length};
+qa('[data-c]').forEach(e=>{let n=0;const m=v[e.dataset.c],h=setInterval(()=>{e.textContent=++n;n>=m&&clearInterval(h)},150)});
+sp.onclick=()=>show(D[Math.random()*D.length|0]);
+let sc=0,n=0;const nx=()=>{const d=D[Math.random()*D.length|0];quiz.innerHTML=`<p>Which region is <b>${d.e} ${d.n}</b> from?</p><div class="row">${RG.map(r=>`<button class="chip">${r}</button>`).join('')}</div><p>Score: ${sc}/${n}</p>`;
+quiz.onclick=e=>{if(!e.target.matches('button'))return;n++;const ok=e.target.textContent==d.r;ok&&sc++;e.target.style.background=ok?'#2f9e44':'#e03131';e.target.style.color='#fff';quiz.onclick=null;setTimeout(nx,900)}};nx()}
+if(window.grid){let rg='All';chips.innerHTML=['All',...RG].map(r=>`<button class="chip${r=='All'?' on':''}">${r}</button>`).join('');
+const draw=()=>{const k=sq.value.toLowerCase();const L=D.filter(d=>(rg=='All'||d.r==rg)&&(d.n+d.st+d.i.join()).toLowerCase().includes(k));grid.innerHTML=L.length?'':'<p>No dishes match. Try another search or region.</p>';
+L.forEach(d=>{const c=document.createElement('article');c.className='card';c.innerHTML=`<div class="em">${d.e}</div><h3>${d.n}</h3><p>${d.st}, ${d.r}${fav.has(d.n)?' ❤️':''}</p>`;c.onclick=()=>show(d);grid.append(c)})};
+chips.onclick=e=>{if(e.target.matches('button')){rg=e.target.textContent;qa('.chip',chips).forEach(b=>b.classList.toggle('on',b==e.target));draw()}};sq.oninput=draw;dlg.onclose=draw;draw()}
+if(window.tb){const I=qa('ingredient',x).map(e=>[t(e,'name'),e.getAttribute('type'),t(e,'flavour'),t(e,'use')]);let dir=1;
+const dr=()=>{const k=sq2.value.toLowerCase();tb.innerHTML=I.filter(r=>r.join().toLowerCase().includes(k)).map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')};
+qa('th').forEach((h,c)=>h.onclick=()=>{dir=-dir;I.sort((a,b)=>a[c].localeCompare(b[c])*dir);dr()});sq2.oninput=dr;dr()}
+if(window.tl){tl.innerHTML=qa('era',x).map(e=>`<li><button>${e.getAttribute('year')}: ${t(e,'title')}</button><p>${t(e,'text')}</p></li>`).join('');tl.onclick=e=>{const b=e.target.closest('button');b&&b.parentElement.classList.toggle('open')}}
+if(window.f){
+xp.textContent=xt;
+ck.onclick=()=>{const d=new DOMParser().parseFromString(xt,'application/xml');ckr.textContent=q('parsererror',d)?'Not well-formed':'Well-formed: '+qa('*',d).length+' elements'};
+const renderCommunity=()=>{
+  let entries=[];try{entries=JSON.parse(localStorage.getItem('bharatBhojanRecipes')||'[]')}catch(e){}
+  list.replaceChildren();
+  entries.forEach(item=>{
+    const li=document.createElement('li');
+    const title=document.createElement('strong');title.textContent=item.dish+' ('+item.region+')';
+    const detail=document.createElement('p');detail.textContent='Shared by '+item.name+' · Rated '+item.rating+'/5';
+    const recipe=document.createElement('p');recipe.textContent=item.recipe;
+    li.append(title,detail,recipe);list.append(li);
+  });
+};
+renderCommunity();
+f.onsubmit=e=>{
+  e.preventDefault();let ok=true;
+  const chk=(id,c,m)=>{const bad=!c(q('#'+id).value.trim());q('#'+id+'E').textContent=bad?m:'';ok=ok&&!bad};
+  chk('nm',v=>v.length>=3,'Enter at least 3 characters for your name.');
+  chk('em',v=>/^\\S+@\\S+\\.\\S+$/.test(v),'Enter a valid email, like name@example.com.');
+  chk('dn',v=>v.length>=2,'Enter the dish name.');
+  chk('rc',v=>v.length>=20,'Describe the recipe in at least 20 characters.');
+  if(ok){
+    const entry={name:q('#nm').value.trim(),email:q('#em').value.trim(),dish:q('#dn').value.trim(),region:q('#rgn').value,rating:q('#rt').value,recipe:q('#rc').value.trim()};
+    let entries=[];try{entries=JSON.parse(localStorage.getItem('bharatBhojanRecipes')||'[]')}catch(e){}
+    entries.unshift(entry);
+    try{localStorage.setItem('bharatBhojanRecipes',JSON.stringify(entries));renderCommunity();f.reset();q('#ckr').textContent='Recipe saved on this device.'}
+    catch(e){q('#ckr').textContent='Could not save locally. Your browser storage may be full.'}
+  }
+};
+}
+}).catch(e=>document.body.insertAdjacentHTML('afterbegin',`<p class="err">${e.message}</p>`));
+</script></body></html>
